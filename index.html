@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio GTM Health Check | Amanda Schlegel</title>
+<meta name="description" content="For VC and PE partners and platform teams: a free check to find which portfolio companies have go-to-market and sales leadership risk, and what to do about it.">
+</head>
+<body style="margin:0">
+
+<!-- ===== PORTFOLIO GTM HEALTH CHECK — paste everything from here to the END marker into a code block on your site ===== -->
+<div id="pcw">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap');
+#pcw{--ink:#000000;--muted:#6C6C6C;--line:#DDEFD0;--bg:#FFFFFF;--soft:#F4FAEF;--mint:#ADDCCA;--accent:#52ADA2;--green:#AADE87;
+  --low:#DCF0ED;--elev:#97CEC7;--high:#52ADA2;--sev:#1F4B47;
+  font-family:"Montserrat",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px}
+#pcw *{box-sizing:border-box}
+#pcw .wrap{max-width:1120px;margin:0 auto;padding:48px 24px 80px}
+#pcw h1,#pcw h2,#pcw h3{font-family:"Montserrat",Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
+#pcw h1{font-size:clamp(34px,5vw,54px);line-height:1.05}
+#pcw h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15}
+#pcw h3{font-size:21px}
+#pcw .eyebrow{letter-spacing:.08em;font-size:13px;color:var(--ink);font-weight:600;margin-bottom:14px}
+#pcw p{margin:0 0 14px}
+#pcw .muted{color:var(--muted)}
+#pcw .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-bottom:40px;border-bottom:1px solid var(--line)}
+#pcw .hero p.lede{font-size:19px;margin-top:18px;max-width:580px}
+#pcw .facts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+#pcw .fact{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+#pcw .btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;font-family:inherit}
+#pcw .btn:hover{background:var(--accent)}
+#pcw .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+#pcw .btn.ghost:hover{background:var(--soft)}
+#pcw .btn.small{padding:9px 16px;font-size:14px}
+#pcw .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#pcw .step{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+#pcw .step b{font-family:"Montserrat",Helvetica,Arial,sans-serif;font-weight:600;font-size:26px;color:var(--ink);display:block;line-height:1;margin-bottom:8px}
+#pcw .block{margin-top:48px}
+#pcw .editor{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:18px}
+#pcw .crow{display:grid;grid-template-columns:28px 1fr 190px 40px;gap:10px;align-items:center;margin-bottom:10px}
+#pcw .crow .ix{font-family:"Montserrat",Helvetica,Arial,sans-serif;color:var(--muted);text-align:center}
+#pcw input[type=text],#pcw select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+#pcw input[type=text]:focus,#pcw select:focus{outline:2px solid var(--accent);outline-offset:1px}
+#pcw .x{border:0;background:none;font-size:22px;color:var(--muted);cursor:pointer;line-height:1}
+#pcw .x:hover{color:var(--sev)}
+#pcw .privacy{font-size:13px;color:var(--muted);margin-top:12px}
+#pcw .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:44px;margin-top:28px;align-items:start}
+#pcw .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+#pcw .tab{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink);text-align:left}
+#pcw .tab small{display:block;font-size:12px;color:var(--muted)}
+#pcw .tab[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+#pcw .tab[aria-pressed="true"] small{color:#ADDCCA}
+#pcw .tab.done small::before{content:"\2713  "}
+#pcw .theme{margin-bottom:30px}
+#pcw .theme-head{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+#pcw .theme-head .tag{font-size:13px;color:var(--muted)}
+#pcw .q{padding:16px 0;border-bottom:1px dashed var(--line);scroll-margin-top:20px}
+#pcw .q.flag{background:#F4FAEF;border-radius:10px;padding-left:12px;padding-right:12px}
+#pcw .q p{margin:0 0 11px;font-size:16px}
+#pcw .q p b{color:var(--muted);font-weight:500;margin-right:6px}
+#pcw .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#pcw .scale label{position:relative}
+#pcw .scale input{position:absolute;opacity:0;pointer-events:none}
+#pcw .scale span{display:block;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 4px;font-size:14px;cursor:pointer;background:#fff;transition:all .15s}
+#pcw .scale span:hover{border-color:var(--muted)}
+#pcw .scale input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+#pcw .scale input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+#pcw .scale label.dk span{color:var(--muted);font-style:italic}
+#pcw .scale label.dk input:checked+span{color:#fff}
+#pcw .nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+#pcw .side{position:sticky;top:20px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px}
+#pcw .side h3{text-align:center;font-size:19px}
+#pcw .side .count{font-size:14px;color:var(--muted);text-align:center;margin-top:6px}
+#pcw .legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--muted);margin-top:14px;justify-content:center}
+#pcw .legend span{display:inline-flex;align-items:center;gap:6px}
+#pcw .legend b{width:10px;height:10px;border-radius:3px;display:inline-block}
+#pcw svg text{font-family:inherit}
+#pcw .submit{background:var(--ink);color:#fff;border-radius:18px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:36px}
+#pcw .submit .btn{background:#fff;color:var(--ink)}
+#pcw .submit .btn:hover{background:var(--green)}
+#pcw #pcw-results{display:none;margin-top:56px;padding-top:48px;border-top:1px solid var(--line)}
+#pcw .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 34px}
+#pcw .kpi{border:1px solid var(--line);border-radius:16px;padding:20px}
+#pcw .kpi .big{font-family:"Montserrat",Helvetica,Arial,sans-serif;font-size:44px;line-height:1}
+#pcw .kpi .lbl{font-size:13px;color:var(--muted);letter-spacing:.04em;margin-bottom:8px}
+#pcw .pill{display:inline-block;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600;color:#000000;white-space:nowrap}
+#pcw .heat{width:100%;border-collapse:separate;border-spacing:4px;font-size:15px}
+#pcw .heat th{font-weight:600;font-size:12px;letter-spacing:.05em;color:var(--muted);text-align:center;padding:6px}
+#pcw .heat th:first-child{text-align:left}
+#pcw .heat td{text-align:center;border-radius:8px;padding:11px 6px;font-variant-numeric:tabular-nums}
+#pcw .heat td.co{text-align:left;background:none;padding-left:0}
+#pcw .heat td.co small{display:block;color:var(--muted);font-size:12px}
+#pcw .heat-wrap{overflow-x:auto}
+#pcw .cards{display:grid;gap:16px;margin-top:20px}
+#pcw .card{border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start;background:#fff}
+#pcw .card .rank{font-size:13px;color:var(--muted)}
+#pcw .card h3{margin:4px 0 6px}
+#pcw .card ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+#pcw .card li{margin-bottom:6px}
+#pcw .card .rec{background:var(--soft);border-radius:14px;padding:16px}
+#pcw .card .rec b{display:block;font-family:"Montserrat",Helvetica,Arial,sans-serif;font-weight:600;font-size:19px;margin-bottom:6px}
+#pcw .card .rec p{font-size:14.5px;margin:0}
+#pcw .card .bridge{margin-top:10px;font-size:13.5px;color:var(--ink);font-weight:600}
+#pcw .h5{font-size:12px;letter-spacing:.05em;color:var(--muted);margin-top:12px}
+#pcw .offer{margin-top:48px;background:var(--green);border-radius:22px;padding:34px}
+#pcw .offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 26px}
+#pcw .offer-grid div{background:#fff;border-radius:14px;padding:18px;font-size:15px}
+#pcw .offer-grid b{display:block;font-family:"Montserrat",Helvetica,Arial,sans-serif;font-weight:600;font-size:19px;margin-bottom:6px}
+#pcw .share{margin-top:30px;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+#pcw .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+#pcw .fine{font-size:13px;color:var(--muted);margin-top:30px}
+
+/* ---- brand overrides ---- */
+#pcw h1{font-weight:700;letter-spacing:-.03em}
+#pcw .eyebrow{color:var(--ink);display:flex;align-items:center;gap:10px}
+#pcw .eyebrow::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--green);flex:none}
+#pcw .btn{letter-spacing:.01em}
+#pcw .btn:hover{background:var(--green);color:#000}
+#pcw .btn.ghost:hover{background:#F4FAEF;color:#000}
+#pcw .pill{color:#000}
+#pcw .pill[style*="#000000"],#pcw .pill[style*="var(--sev)"],#pcw .heat td[style*="#000000"]{color:#fff}
+#pcw .kpi .big{font-weight:600}
+#pcw .start .speed,#pcw .card .bridge{color:var(--ink)}
+#pcw .start .speed::before,#pcw .card .bridge::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:1px}
+#pcw .submit .btn:hover{background:var(--green)}
+#pcw input[type=text]:focus,#pcw select:focus{outline-color:var(--ink)}
+
+/* ---- accessibility (WCAG 2.2 AA) ---- */
+#pcw .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#pcw :focus-visible{outline:3px solid #000;outline-offset:2px}
+#pcw .submit :focus-visible,#pcw .part :focus-visible{outline-color:#fff}
+#pcw .scale input:focus-visible+span{outline:3px solid #000;outline-offset:2px}
+#pcw input[type=text]:focus,#pcw select:focus{outline:3px solid #000;outline-offset:1px}
+#pcw h2[tabindex="-1"]:focus{outline:none}
+#pcw .scale span,#pcw .chip,#pcw .tab,#pcw input[type=text],#pcw select{border-color:#6C6C6C}
+#pcw .chip[aria-pressed="true"],#pcw .tab[aria-pressed="true"]{border-color:#000}
+#pcw .pill,#pcw .heat td{color:#000}
+#pcw .pill[style*="#1F4B47"],#pcw .pill[style*="var(--sev)"],#pcw .heat td[style*="#1F4B47"]{color:#fff}
+#pcw .start .n,#pcw .step b{color:#000}
+#pcw .err{display:none;margin:-4px 0 10px!important;font-size:14px!important;font-weight:600;color:#000}
+#pcw .err::before{content:"! ";}
+#pcw .q.flag{border-left:4px solid #000}
+#pcw .q.flag .err{display:block}
+#pcw .alertmsg{margin:6px 0 0;font-weight:600;color:#fff}
+#pcw .alertmsg:empty{display:none}
+#pcw .x{min-width:40px;min-height:40px}
+#pcw .legend b{flex:none}
+@media (prefers-reduced-motion: reduce){#pcw *{transition:none!important}}
+#pcw svg{max-width:100%;height:auto}
+@media (max-width:900px){
+  #pcw .hero,#pcw .layout,#pcw .card{grid-template-columns:minmax(0,1fr)}
+  #pcw .side{position:static;order:-1}
+  #pcw .kpis,#pcw .steps,#pcw .offer-grid{grid-template-columns:minmax(0,1fr)}
+  #pcw .hero-wheel{display:none}
+  #pcw .crow{grid-template-columns:24px 1fr 40px}
+  #pcw .crow select{grid-column:2 / 3}
+  #pcw .card svg{max-width:180px}
+}
+@media (max-width:520px){
+  #pcw .scale{grid-template-columns:repeat(2,1fr)}
+  #pcw .scale label.dk{grid-column:span 2}
+}
+@media print{
+  #pcw .hero,#pcw .block,#pcw .actions,#pcw .offer .btn,#pcw .share{display:none!important}
+  #pcw #pcw-results{display:block!important;border:0;margin:0;padding:0}
+  #pcw .card{break-inside:avoid}
+}
+</style>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow">GTM Assessment for VC &amp; PE Partners and Platform Teams</div>
+      <h1>Which of your portfolio companies has a go-to-market problem?</h1>
+      <p class="lede">Missed plans, a founder still closing every deal, first sales hires not getting traction. You see the warning signs from the board seat. This check ranks where your portfolio needs help, and what kind.</p>
+      <div class="facts">
+        <span class="fact">About 3 minutes per company</span>
+        <span class="fact">12 signals · 4 risk themes</span>
+        <span class="fact">Nothing leaves your browser</span>
+      </div>
+      <a class="btn" href="#pcw-setup">Check my portfolio</a>
+    </div>
+    <div class="hero-wheel" aria-hidden="true"><svg id="pcw-hero-svg" viewBox="-80 -30 560 460" width="100%"></svg></div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="block">
+    <div class="steps">
+      <div class="step"><b>01</b>List the companies you want to check. Use code names if you prefer.</div>
+      <div class="step"><b>02</b>Rate each one on 12 signals you can see from the board seat or in investor updates.</div>
+      <div class="step"><b>03</b>Get a ranked view of your portfolio, the risk behind each company, and the right next step for each.</div>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section class="block" id="pcw-setup" style="scroll-margin-top:20px">
+    <h2>1. Your portfolio companies</h2>
+    <div class="editor">
+      <div id="pcw-rows"></div>
+      <button type="button" class="btn ghost small" id="pcw-add">+ Add a company</button>
+      <p class="privacy">Company names stay on this page. They aren't saved or sent anywhere, and they're cleared when you close the tab.</p>
+    </div>
+  </section>
+
+  <!-- ASSESS -->
+  <section class="block" id="pcw-assess" style="scroll-margin-top:20px">
+    <h2>2. Rate each company</h2>
+    <p class="muted" style="margin-top:10px">How true is each statement for this company today? Go by what you've seen in board meetings, updates and conversations with the team. If you're not sure, choose <em>Don't know</em>; it counts as <em>Often</em>, because a blind spot is a risk in itself.</p>
+    <div class="layout">
+      <div>
+        <div class="tabs" id="pcw-tabs" role="group" aria-label="Choose a company to rate"></div>
+        <div id="pcw-questions"></div>
+        <div class="nav">
+          <button type="button" class="btn ghost small" id="pcw-prev">&larr; Previous company</button>
+          <button type="button" class="btn small" id="pcw-next">Next company &rarr;</button>
+        </div>
+      </div>
+      <aside class="side">
+        <h3 id="pcw-side-name">Company A</h3>
+        <svg id="pcw-svg" viewBox="-80 -30 560 460" width="100%" role="img" aria-label="Live risk wheel for the selected company. Scores also appear in a table with your results."></svg>
+        <div class="count" id="pcw-count">0 of 12 answered</div>
+        <div class="legend">
+          <span><b style="background:var(--low)"></b>Low (0–24)</span>
+          <span><b style="background:var(--elev)"></b>Elevated (25–49)</span>
+          <span><b style="background:var(--high)"></b>High (50–74)</span>
+          <span><b style="background:var(--sev)"></b>Severe (75–100)</span>
+          <span><b style="border:1.5px dashed var(--ink);background:none"></b>Action line (50)</span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="submit">
+      <div>
+        <h3 style="color:#fff">See your portfolio view</h3>
+        <div id="pcw-remaining" style="font-size:14px;opacity:.8;margin-top:4px"></div><p class="alertmsg" id="pcw-alert" role="alert"></p>
+      </div>
+      <button type="button" class="btn" id="pcw-show">Show my results</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="pcw-results">
+    <div class="eyebrow">Your portfolio view</div>
+    <h2 id="pcw-headline" tabindex="-1">Your portfolio GTM health check</h2>
+
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Companies over the action line</div><div class="big" id="pcw-k1">0</div><div class="muted" style="font-size:14px;margin-top:10px" id="pcw-k1s"></div></div>
+      <div class="kpi"><div class="lbl">Average portfolio risk</div><div class="big" id="pcw-k2">0</div><div style="margin-top:10px" id="pcw-k2s"></div></div>
+      <div class="kpi"><div class="lbl">Most common risk theme</div><div class="big" style="font-size:28px;line-height:1.15" id="pcw-k3">—</div><div class="muted" style="font-size:14px;margin-top:10px" id="pcw-k3s"></div></div>
+    </div>
+
+    <h3 style="margin-bottom:10px">Portfolio heat map</h3>
+    <div class="heat-wrap"><table class="heat" id="pcw-heat"></table></div>
+    <p class="muted" style="font-size:14px;margin-top:8px">Scores run from 0 to 100: low (0–24), elevated (25–49), high (50–74), severe (75–100). The action line is 50.</p>
+
+    <h2 style="margin-top:50px">Where to focus, company by company</h2>
+    <p class="muted">Ranked by overall risk. Each one shows the signals behind the score and the engagement that fits.</p>
+    <div class="cards" id="pcw-cards"></div>
+
+    <div class="offer">
+      <div class="eyebrow" style="margin-bottom:8px">Working with your portfolio</div>
+      <h2>A GTM operator your founders can call on</h2>
+      <p style="margin-top:12px;max-width:760px">I've led sales and owned revenue at Microsoft, IBM, Samsung, Wipro and Rockwell Automation, and I build the sales playbook for Seed to Series B companies moving off founder-led sales. I partner with investors in three ways:</p>
+      <div class="offer-grid">
+        <div><b>Diagnostic Days</b>A 1–2 day, on-site or virtual assessment of a company's sales and GTM engine, with a prioritized plan you and the founder can act on.</div>
+        <div><b>Embedded Revenue Advisory</b>Experienced sales leadership embedded one day a week. It can fix the system, bridge an open CRO or VP Sales seat, or set up the next hire to succeed.</div>
+        <div><b>Founder programs</b>Office hours and workshops for your portfolio founders on ICP, founder-led sales, pipeline and building a first sales team.</div>
+      </div>
+      <a class="btn" href="https://calendly.com/amandaschlegel" target="_blank" rel="noopener">Book a 30-minute portfolio review<span class="sr"> (opens in a new tab)</span></a>
+      <p style="margin:12px 0 0;font-size:14px">We'll walk through your results together. Or email <a href="mailto:amanda@amandaschlegel.com?subject=Portfolio%20GTM%20Health%20Check" style="color:var(--ink)">amanda@amandaschlegel.com</a>.</p>
+    </div>
+
+    <div class="share">
+      <div style="max-width:640px">
+        <h3>Want the founder's view?</h3>
+        <p class="muted" style="margin:6px 0 0">Send your founders my free self-assessments. They take about 8 minutes, and the results make a good conversation for your next board meeting or one-on-one.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn ghost small" id="pcw-link-gtm" href="#" target="_blank" rel="noopener">GTM Clarity Wheel<span class="sr"> (opens in a new tab)</span></a>
+        <a class="btn ghost small" id="pcw-link-culture" href="#" target="_blank" rel="noopener">Sales Culture Wheel<span class="sr"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn ghost" onclick="window.print()">Save as PDF</button>
+      <button type="button" class="btn ghost" id="pcw-edit">Change my answers</button>
+    </div>
+
+    <p class="fine">This is a directional screen based on your observations, not an audit of company data. Results are not stored or shared. © Amanda Schlegel, LLC · amandaschlegel.com</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  var SM = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth";
+  /* ===== EDIT THESE: links to your two founder self-assessments once they're live ===== */
+  var LINKS = { gtm: "https://amandaschlegel.com/gtm-clarity-wheel", culture: "https://amandaschlegel.com/sales-culture-wheel" };
+  var CALENDLY = "https://calendly.com/amandaschlegel";
+
+  var THEMES = [
+    {name:"Revenue predictability", short:"Predictability", qs:[
+      {t:"The company has missed its revenue plan in two or more of the last four quarters."},
+      {t:"The forecast moves a lot between board meetings, or the number comes together at the last minute."},
+      {t:"Board reporting doesn't make clear how much pipeline there is, where it comes from, or how it converts."}
+    ]},
+    {name:"Sales leadership & team", short:"Leadership", qs:[
+      {t:"The founder or CEO still closes most of the deals."},
+      {t:"The CRO or VP Sales seat has turned over in the last 18 months, or it's open now."},
+      {t:"New sellers ramp more slowly than planned or leave within their first year.", lead:true}
+    ]},
+    {name:"Go-to-market fit & efficiency", short:"Efficiency", qs:[
+      {t:"Win rates, deal sizes or sales cycles are getting worse."},
+      {t:"Sales efficiency (CAC payback, magic number) is falling, or headcount is growing faster than revenue."},
+      {t:"The team can't clearly explain its ICP, or chases deals outside its core market."}
+    ]},
+    {name:"Retention & culture", short:"Retention & culture", qs:[
+      {t:"Net revenue retention is below plan, or churn keeps catching the team by surprise."},
+      {t:"Sales, marketing and customer success leaders blame each other when numbers are missed."},
+      {t:"There are signs of culture strain on the sales team: attrition, poor reviews, a homogeneous team, or a hero culture."}
+    ]}
+  ];
+  var NQ = THEMES.reduce(function(n,t){return n+t.qs.length},0);
+  var SCALE = [["0","Not true"],["1","Sometimes"],["2","Often"],["3","Always"],["dk","Don't know"]];
+  var STAGES = ["Seed","Series A","Series B+","PE-backed"];
+  var C = {low:"var(--low)",elev:"var(--elev)",high:"var(--high)",sev:"var(--sev)"};
+  var HEX = {low:"#DCF0ED",elev:"#97CEC7",high:"#52ADA2",sev:"#1F4B47"};
+  var MAX = 12, uid = 0, active = 0;
+  var companies = [];
+  function mk(name){ return {id:++uid, name:name, stage:"Series A", ans:{}}; }
+  ["Company A","Company B","Company C"].forEach(function(n){ companies.push(mk(n)); });
+
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
+  function band(r){ if(r<25) return ["Low","low"]; if(r<50) return ["Elevated","elev"]; if(r<75) return ["High","high"]; return ["Severe","sev"]; }
+  function val(v){ return v==="dk" ? 2 : +v; }
+  function nAns(c){ return Object.keys(c.ans).length; }
+  function themeRisks(c){
+    return THEMES.map(function(t,i){
+      var sum=0,n=0; t.qs.forEach(function(_,j){ var v=c.ans[i+"-"+j]; if(v!==undefined){sum+=val(v);n++;} });
+      return n ? Math.round(sum/(3*n)*100) : null;
+    });
+  }
+  function avg(a){ var v=a.filter(function(x){return x!==null}); return v.length ? Math.round(v.reduce(function(x,y){return x+y},0)/v.length) : null; }
+
+  /* ---------- wheel ---------- */
+  var CX=200, CY=200, R0=34, RMAX=170;
+  function rr(r){ return R0+(RMAX-R0)*r/100; }
+  function pt(r,d){ var a=(d-90)*Math.PI/180; return [CX+r*Math.cos(a), CY+r*Math.sin(a)]; }
+  function wedge(r1,r2,a1,a2){ var p1=pt(r2,a1),p2=pt(r2,a2),p3=pt(r1,a2),p4=pt(r1,a1); return "M"+p1+" A"+r2+","+r2+" 0 0 1 "+p2+" L"+p3+" A"+r1+","+r1+" 0 0 0 "+p4+"Z"; }
+  function drawWheel(svg, risks, labels){
+    var n=THEMES.length, step=360/n, gap=1.4, s="";
+    [25,50,75,100].forEach(function(v){ s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+rr(v)+'" fill="none" stroke="#DDEFD0"/>'; });
+    THEMES.forEach(function(t,i){
+      var a1=i*step+gap, a2=(i+1)*step-gap, r=risks[i];
+      s+='<path d="'+wedge(R0,RMAX,a1,a2)+'" fill="#F4FAEF"/>';
+      if(r!==null && r>0) s+='<path d="'+wedge(R0,rr(r),a1,a2)+'" fill="'+HEX[band(r)[1]]+'" stroke="#000" stroke-width="0.8"><title>'+t.name+' — '+r+'</title></path>';
+      if(labels){
+        var mid=(i+.5)*step, lp=pt(RMAX+24,mid), anchor=(mid>10&&mid<170)?"start":(mid>190&&mid<350)?"end":"middle";
+        s+='<text x="'+lp[0]+'" y="'+(lp[1]+4)+'" text-anchor="'+anchor+'" font-size="15" fill="#000000">'+t.short+'</text>';
+        if(r!==null) s+='<text x="'+lp[0]+'" y="'+(lp[1]+22)+'" text-anchor="'+anchor+'" font-size="13" fill="#6C6C6C">'+r+'</text>';
+      }
+    });
+    s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+rr(50)+'" fill="none" stroke="#000000" stroke-width="1.5" stroke-dasharray="5 5" opacity=".7"/>';
+    var tot=avg(risks);
+    s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+(R0-3)+'" fill="#fff" stroke="#DDEFD0"/>';
+    s+='<text x="'+CX+'" y="'+(CY+8)+'" text-anchor="middle" font-size="22" font-family="Montserrat,Helvetica,Arial,sans-serif" font-weight="600" fill="#000000">'+(tot===null?"–":tot)+'</text>';
+    svg.innerHTML=s;
+  }
+
+  /* ---------- company editor ---------- */
+  var rowsEl=document.getElementById("pcw-rows");
+  function renderRows(){
+    rowsEl.innerHTML = companies.map(function(c,i){
+      return '<div class="crow" data-i="'+i+'"><span class="ix">'+(i+1)+'</span>'+
+        '<input type="text" maxlength="40" value="'+esc(c.name)+'" aria-label="Company '+(i+1)+' name" data-f="name">'+
+        '<select data-f="stage" aria-label="Company '+(i+1)+' stage">'+STAGES.map(function(s){return '<option'+(s===c.stage?' selected':'')+'>'+s+'</option>'}).join("")+'</select>'+
+        '<button type="button" class="x" title="Remove" aria-label="Remove company '+(i+1)+'"'+(companies.length<2?' disabled style="visibility:hidden"':'')+'>&times;</button></div>';
+    }).join("");
+    document.getElementById("pcw-add").style.display = companies.length>=MAX ? "none" : "";
+  }
+  rowsEl.addEventListener("input", function(e){
+    var row=e.target.closest(".crow"); if(!row) return;
+    var c=companies[+row.getAttribute("data-i")], f=e.target.getAttribute("data-f");
+    if(f==="name") c.name=e.target.value || ("Company "+(+row.getAttribute("data-i")+1));
+    if(f==="stage") c.stage=e.target.value;
+    renderTabs(); renderSide();
+  });
+  rowsEl.addEventListener("change", function(e){ if(e.target.tagName==="SELECT"){ var row=e.target.closest(".crow"); companies[+row.getAttribute("data-i")].stage=e.target.value; renderTabs(); } });
+  rowsEl.addEventListener("click", function(e){
+    if(!e.target.classList.contains("x")) return;
+    var i=+e.target.closest(".crow").getAttribute("data-i");
+    companies.splice(i,1); if(active>=companies.length) active=companies.length-1;
+    renderAll();
+  });
+  document.getElementById("pcw-add").addEventListener("click", function(){
+    if(companies.length>=MAX) return;
+    companies.push(mk("Company "+String.fromCharCode(65+companies.length)));
+    renderRows(); renderTabs(); updateRemaining();
+    var inputs=rowsEl.querySelectorAll('input[type=text]'); inputs[inputs.length-1].select();
+  });
+
+  /* ---------- tabs + questions ---------- */
+  var tabsEl=document.getElementById("pcw-tabs"), qEl=document.getElementById("pcw-questions");
+  function renderTabs(){
+    tabsEl.innerHTML = companies.map(function(c,i){
+      var n=nAns(c);
+      return '<button type="button" class="tab'+(n===NQ?' done':'')+'" data-i="'+i+'" aria-pressed="'+(i===active)+'">'+esc(c.name)+'<small>'+(n===NQ?'Complete':n+' of '+NQ)+' · '+c.stage+'</small></button>';
+    }).join("");
+  }
+  tabsEl.addEventListener("click", function(e){ var t=e.target.closest(".tab"); if(!t) return; setActive(+t.getAttribute("data-i")); });
+
+  function renderQuestions(){
+    var c=companies[active], qn=0, h="";
+    THEMES.forEach(function(t,i){
+      h+='<div class="theme"><div class="theme-head"><h3>'+t.name+'</h3><span class="tag">'+esc(c.name)+'</span></div>';
+      t.qs.forEach(function(q,j){
+        qn++; var k=i+"-"+j;
+        h+='<div class="q" id="pcw-q-'+k+'"><p id="pcw-t-'+i+'-'+j+'"><b>'+qn+'.</b> '+q.t+'</p><p class="err">Choose an answer for this statement.</p><div class="scale" role="radiogroup" aria-labelledby="pcw-t-'+i+'-'+j+'">';
+        SCALE.forEach(function(s){
+          h+='<label class="'+(s[0]==="dk"?"dk":"")+'"><input type="radio" name="pcw-'+k+'" value="'+s[0]+'"'+(c.ans[k]===s[0]?' checked':'')+'><span>'+s[1]+'</span></label>';
+        });
+        h+='</div></div>';
+      });
+      h+='</div>';
+    });
+    qEl.innerHTML=h;
+    document.getElementById("pcw-prev").style.visibility = active>0 ? "visible":"hidden";
+    var nx=document.getElementById("pcw-next");
+    nx.textContent = active<companies.length-1 ? "Next company →" : "Done → see results";
+  }
+  qEl.addEventListener("change", function(e){
+    if(e.target.type!=="radio") return;
+    var k=e.target.name.replace("pcw-","");
+    companies[active].ans[k]=e.target.value;
+    var q=document.getElementById("pcw-q-"+k); if(q) q.classList.remove("flag");
+    renderTabs(); renderSide(); updateRemaining();
+  });
+  function setActive(i){
+    active=i; renderTabs(); renderQuestions(); renderSide();
+    document.getElementById("pcw-assess").scrollIntoView({behavior:SM});
+  }
+  document.getElementById("pcw-prev").addEventListener("click", function(){ if(active>0) setActive(active-1); });
+  document.getElementById("pcw-next").addEventListener("click", function(){ if(active<companies.length-1) setActive(active+1); else showResults(); });
+
+  function renderSide(){
+    var c=companies[active];
+    document.getElementById("pcw-side-name").textContent=c.name;
+    document.getElementById("pcw-count").textContent=nAns(c)+" of "+NQ+" answered";
+    drawWheel(document.getElementById("pcw-svg"), themeRisks(c), true);
+  }
+  function updateRemaining(){
+    var done=companies.filter(function(c){return nAns(c)===NQ}).length;
+    document.getElementById("pcw-remaining").textContent = done+" of "+companies.length+" companies complete";
+  }
+
+  /* ---------- recommendations ---------- */
+  function recommend(c, r, tr){
+    var above=tr.filter(function(x){return x>=50}).length;
+    var openSeat = val(c.ans["1-1"])>=2, founderLed = val(c.ans["1-0"])>=2;
+    var out={};
+    if(r<25){
+      out={t:"Healthy. Check again next quarter", b:"No urgent GTM risk. Keep an eye on it as the company hires and scales; Revenue Strategy Advisory is an option if the leadership team wants a sounding board."};
+    } else if(c.stage==="Seed"){
+      out = r>=50
+        ? {t:"Founder Program or Revenue Strategy Advisory", b:"At seed, the fix is structure around founder-led sales: a clear ICP, a repeatable process and a plan for the first sales hires. Hands-on coaching gets the founder there without the cost of a senior hire."}
+        : {t:"Revenue Strategy Advisory", b:"A monthly strategy session and on-call advice to get the foundations right before the first sales hires."};
+    } else if(r>=50 || above>=2){
+      out={t:"Fractional CRO, starting with a Diagnostic Day", b:"Risk across several themes usually points to a sales leadership and system gap, not a single broken process. A Diagnostic Day confirms the picture in 1–2 days; an embedded Fractional CRO then rebuilds the system with the team."};
+    } else {
+      out={t:"Diagnostic Day", b:"There are specific risks worth confirming before the company invests in fixing them. In 1–2 days I observe the team and deliver a prioritized plan the founder and board can align on."};
+    }
+    if(r>=25 && openSeat && c.stage!=="Seed") out.bridge="The sales leader seat is a risk: a Fractional CRO can bridge it and set up the next hire to succeed.";
+    else if(r>=25 && founderLed && c.stage!=="Seed") out.bridge="Still founder-led past seed: the priority is moving selling off the founder's plate.";
+    return out;
+  }
+
+  /* ---------- results ---------- */
+  function showResults(){
+    var ready=companies.filter(function(c){return nAns(c)===NQ});
+    if(!ready.length){
+      var i=companies.findIndex(function(c){return nAns(c)<NQ});
+      if(i!==active) setActive(i);
+      setTimeout(function(){
+        var first=null;
+        THEMES.forEach(function(t,ti){ t.qs.forEach(function(_,j){ if(companies[active].ans[ti+"-"+j]===undefined){ var el=document.getElementById("pcw-q-"+ti+"-"+j); el.classList.add("flag"); if(!first) first=el; } }); });
+        document.getElementById("pcw-alert").textContent="Rate every statement for at least one company to see results. Missing answers are marked."; if(first){ first.scrollIntoView({behavior:SM,block:"center"}); first.querySelector("input").focus({preventScroll:true}); }
+      },50);
+      return;
+    }
+    var rows=ready.map(function(c){ var tr=themeRisks(c); return {c:c, tr:tr, r:avg(tr)}; }).sort(function(a,b){return b.r-a.r});
+    var over=rows.filter(function(x){return x.r>=50});
+    var pavg=avg(rows.map(function(x){return x.r}));
+    var tavg=THEMES.map(function(_,i){ return avg(rows.map(function(x){return x.tr[i]})); });
+    var worstT=0; tavg.forEach(function(v,i){ if(v>tavg[worstT]) worstT=i; });
+    var skipped=companies.length-ready.length;
+
+    document.getElementById("pcw-k1").innerHTML=over.length+'<span style="font-size:22px;color:var(--muted)"> of '+rows.length+'</span>';
+    document.getElementById("pcw-k1s").textContent = over.length ? "Scoring 50 or more" : "No company is over the line yet";
+    var pb=band(pavg);
+    document.getElementById("pcw-k2").textContent=pavg;
+    document.getElementById("pcw-k2s").innerHTML='<span class="pill" style="background:'+C[pb[1]]+'">'+pb[0]+' risk</span>';
+    document.getElementById("pcw-k3").textContent=THEMES[worstT].name;
+    var tCount=rows.filter(function(x){return x.tr[worstT]>=50}).length;
+    document.getElementById("pcw-k3s").textContent=tCount+" of "+rows.length+" companies over the line on this theme";
+    document.getElementById("pcw-headline").textContent = over.length===0
+      ? "Your portfolio looks healthy. Here's where to keep watch."
+      : over.length+" of your "+rows.length+" companies "+(over.length===1?"needs":"need")+" GTM attention now.";
+
+    var heat='<thead><tr><th>Company</th>'+THEMES.map(function(t){return '<th>'+t.short+'</th>'}).join("")+'<th>Overall</th></tr></thead><tbody>';
+    rows.forEach(function(x){
+      heat+='<tr><td class="co">'+esc(x.c.name)+'<small>'+x.c.stage+'</small></td>';
+      x.tr.concat([x.r]).forEach(function(v,k){ heat+='<td style="background:'+HEX[band(v)[1]]+(k===THEMES.length?';font-weight:700':'')+'">'+v+'</td>'; });
+      heat+='</tr>';
+    });
+    heat+='</tbody>';
+    if(skipped) heat+='<caption style="caption-side:bottom;text-align:left;font-size:13px;color:var(--muted);padding-top:8px">'+skipped+' compan'+(skipped>1?'ies are':'y is')+' not included because '+(skipped>1?'they are':'it is')+' not fully rated yet.</caption>';
+    document.getElementById("pcw-heat").innerHTML=heat;
+
+    var cards=document.getElementById("pcw-cards"); cards.innerHTML="";
+    rows.forEach(function(x,idx){
+      var b=band(x.r), rec=recommend(x.c,x.r,x.tr);
+      var sig=[]; THEMES.forEach(function(t,i){ t.qs.forEach(function(q,j){ var v=val(x.c.ans[i+"-"+j]); if(v>=2) sig.push({t:q.t,v:v,dk:x.c.ans[i+"-"+j]==="dk"}); }); });
+      sig.sort(function(a,b){return b.v-a.v});
+      var d=document.createElement("div"); d.className="card";
+      d.innerHTML='<div><svg viewBox="20 20 360 360" width="100%"></svg></div>'+
+        '<div><div class="rank">#'+(idx+1)+' · '+esc(x.c.stage)+'</div><h3>'+esc(x.c.name)+'</h3><span class="pill" style="background:'+C[b[1]]+'">'+x.r+' · '+b[0]+' risk</span>'+
+        '<div class="h5">Signals behind the score</div>'+(sig.length?'<ul>'+sig.slice(0,3).map(function(s){return '<li>'+s.t+(s.dk?' <em class="muted">(unknown)</em>':'')+'</li>'}).join("")+'</ul>':'<p class="muted" style="font-size:15px;margin-top:6px">No signals rated Often or Always.</p>')+'</div>'+
+        '<div class="rec"><div class="h5" style="margin-top:0">Recommended next step</div><b>'+rec.t+'</b><p>'+rec.b+'</p>'+(rec.bridge?'<div class="bridge">'+rec.bridge+'</div>':'')+'</div>';
+      cards.appendChild(d);
+      drawWheel(d.querySelector("svg"), x.tr, false);
+    });
+
+    var res=document.getElementById("pcw-results"); res.style.display="block"; res.scrollIntoView({behavior:SM}); document.getElementById("pcw-alert").textContent=""; document.getElementById("pcw-headline").focus({preventScroll:true});
+  }
+  document.getElementById("pcw-show").addEventListener("click", showResults);
+  document.getElementById("pcw-edit").addEventListener("click", function(){ document.getElementById("pcw-assess").scrollIntoView({behavior:SM}); });
+
+  document.getElementById("pcw-link-gtm").href=LINKS.gtm;
+  document.getElementById("pcw-link-culture").href=LINKS.culture;
+
+  function renderAll(){ renderRows(); renderTabs(); renderQuestions(); renderSide(); updateRemaining(); }
+  drawWheel(document.getElementById("pcw-hero-svg"), [62,78,40,24], true);
+  renderAll();
+})();
+</script>
+</div>
+<!-- ===== END PORTFOLIO GTM HEALTH CHECK ===== -->
+
+</body>
+</html>
